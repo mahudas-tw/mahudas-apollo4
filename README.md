@@ -2,11 +2,11 @@
 這是使用Apollo v4版本的Mahudas plugin。
 
 ## Dependencies
-+ mahudas^0.1.3
-+ @apollo/server^4.6.0
-+ @graphql-tools/load-files^6.6.1
-+ @graphql-tools/merge^8.3.14
-+ dataloader^2.1.0
++ mahudas^0.2.0
++ @apollo/server^4.10.4
++ @graphql-tools/load-files^7.0.0
++ @graphql-tools/merge^9.0.4
++ dataloader^2.2.2
 
 ## 使用
 ### Standalone
@@ -31,6 +31,9 @@ module.exports = {
 ```
 
 ## 設定
+從`v0.1.0`版本開始，`config.apollo4`接受可以使用Array來啟動多個路徑的Apollo。  
+設定參數相同，只是可以使用Array設定。
+
 ```js
 // config/config.default.js
 module.exports = {
