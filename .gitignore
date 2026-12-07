@@ -9,3 +9,6 @@ Thumbs.db
 
 .nyc_output
 .github
+
+# trivy scan reports
+trivy-*.html
