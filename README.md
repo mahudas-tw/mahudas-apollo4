@@ -1,12 +1,38 @@
 # @mahudas/apollo4
-這是使用Apollo v4版本的Mahudas plugin。
+這是在 Mahudas 上掛載 Apollo GraphQL Server 的 plugin。  
+套件名稱沿用 `apollo4`，從 `v0.2.0` 起底層改用 Apollo Server v5。
 
 ## Dependencies
-+ mahudas^0.2.0
-+ @apollo/server^4.10.4
-+ @graphql-tools/load-files^7.0.0
-+ @graphql-tools/merge^9.0.4
-+ dataloader^2.2.2
++ Node.js >= 22.18.0
++ mahudas^0.3.0
++ @apollo/server^5.5.4
++ graphql^16.11.0
++ @graphql-tools/load-files^8.0.10
++ @graphql-tools/merge^10.0.10
++ dataloader^2.2.3
+
+## 從 0.1.x 升級到 0.2.0
+0.2.0 修補了相依套件的安全性漏洞，並升級多個核心套件的 major 版本，其中包含 breaking change。升級前請逐項確認：
+
+### Node.js 版本
+最低支援版本改為 **Node.js 22.18.0**（`engines.node: ">=22.18.0"`），這是 `@graphql-tools/merge@10`、`@graphql-tools/load-files@8` 的要求。
+
+### mahudas 0.3.x
+本 plugin 需要搭配 `mahudas@^0.3.0`（koa 3、`@koa/router` 15）。應用程式本身的升級注意事項請參考 [mahudas 的 README](https://www.npmjs.com/package/mahudas)。
+
+### `path` 的語法
+`apollo4.path` 會直接註冊到 `app.router`，因此必須符合 path-to-regexp 8 的語法。**舊語法會在服務啟動時拋出錯誤**（錯誤訊息包含 `pathToRegexpError`）。
+
+用途 | 舊寫法 | 新寫法
+--- | --- | ---
+比對其後任意路徑 | `/gql/(.*)` | `/gql/{*rest}`
+可省略的參數 | `/gql/:id?` | `/gql{/:id}`
+
+一般的固定路徑（例如 `/gql`）不受影響。
+
+### Apollo Server 4 → 5
+`apollo4.options` 會直接傳給 `new ApolloServer()`。如果有自訂 `plugins` 或其他 Apollo 選項，請參考官方的 [Migrating to Apollo Server 5](https://www.apollographql.com/docs/apollo-server/migration) 確認相容性。  
+其中一個可以觀察到的差異：變數型別錯誤（variable coercion error）的 HTTP 狀態碼由 200 改為 400。
 
 ## 使用
 ### Standalone

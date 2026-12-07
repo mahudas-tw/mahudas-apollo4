@@ -1,0 +1,5 @@
+# 測試用：驗證同一請求內的 resolvers 共用 DataLoader
+type Query {
+  loaderA: Int
+  loaderB: Int
+}
